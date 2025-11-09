@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* custom */
+html,body,#root { height: 100%; }
+body {
+  background: radial-gradient(circle at 10% 10%, #06061a 0%, #000000 45%);
+  color: #e6eef8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* canvas is full-screen background */
+#starsCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* small card opacity */
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+}
+
+/* link hover */
+a.primary-link {
+  color: #c7b3ff;
+}
+a.primary-link:hover {
+  color: #fff;
+}
