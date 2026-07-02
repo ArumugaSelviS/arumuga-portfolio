@@ -7,11 +7,15 @@ export default function Contact() {
       id="contact"
       className="py-20 bg-gradient-to-b from-gray-900 to-black text-white text-center"
     >
-      <h2 className="text-4xl font-bold text-purple-400 mb-8">Contact Me</h2>
+      <h2 className="text-4xl font-bold text-purple-400 mb-8">
+        Contact Me
+      </h2>
 
       <p className="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
-        Feel free to reach out for collaborations, internships, or any
-        exciting opportunities. I'm always open to connect!
+        Feel free to reach out for project collaborations, internships,
+        technical discussions, or exciting opportunities in Artificial
+        Intelligence, Data Science, and Software Development. I am always
+        eager to learn, connect, and contribute.
       </p>
 
       {/* Contact Info Section */}
@@ -20,7 +24,9 @@ export default function Contact() {
         <div className="flex flex-col items-center md:items-start">
           <Phone className="text-purple-400 w-10 h-10 mb-2" />
           <h3 className="text-xl font-semibold">Phone</h3>
-          <p className="text-gray-400 mt-1">+91 87542 34043</p>
+          <p className="text-gray-400 mt-1">
+            +91 82202 14043
+          </p>
         </div>
 
         {/* Email */}
@@ -38,11 +44,13 @@ export default function Contact() {
         {/* Address */}
         <div className="flex flex-col items-center md:items-start">
           <MapPin className="text-purple-400 w-10 h-10 mb-2" />
-          <h3 className="text-xl font-semibold">Address</h3>
+          <h3 className="text-xl font-semibold">Location</h3>
           <p className="text-gray-400 mt-1 leading-relaxed">
-            1/71, Karmeganar Street, <br />
-            Sivanthipatti, Tirunelveli, <br />
-            Tamil Nadu, India
+            Tirunelveli,
+            <br />
+            Tamil Nadu,
+            <br />
+            India
           </p>
         </div>
       </div>
@@ -50,7 +58,7 @@ export default function Contact() {
       {/* Social Links */}
       <div className="mt-10 flex justify-center gap-6">
         <a
-          href="https://www.linkedin.com/in/arumuga-selvi-s-21320336br"
+          href="https://www.linkedin.com/in/arumuga-selvi-s-21320336b"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-5 py-3 rounded-full transition"
@@ -61,21 +69,21 @@ export default function Contact() {
       </div>
 
       {/* Map Section */}
-      <div className="mt-12 max-w-4xl mx-auto">
-        <iframe
-          title="Tirunelveli Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.548139274036!2d77.71383967487333!3d8.713700991357328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04119009ebbf7f%3A0xb0f66d15b88ad63b!2sTirunelveli%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1730909700000!5m2!1sen!2sin"
-          width="100%"
-          height="300"
-          style={{
-            border: "none",
-            borderRadius: "1rem",
-            filter: "grayscale(20%) brightness(90%)",
-          }}
-          allowFullScreen=""
-          loading="lazy"
-        ></iframe>
-      </div>
+      {/* Map Section */}
+<div className="mt-12 max-w-4xl mx-auto">
+  <iframe
+    title="Sivanthipatti Map"
+    src="https://maps.google.com/maps?q=Sivanthipatti%20Tirunelveli%20Tamil%20Nadu&t=&z=15&ie=UTF8&iwloc=&output=embed"
+    width="100%"
+    height="300"
+    style={{
+      border: "none",
+      borderRadius: "1rem",
+      filter: "grayscale(20%) brightness(90%)",
+    }}
+    loading="lazy"
+  ></iframe>
+</div>
 
       <p className="text-gray-500 mt-8 text-sm">
         © {new Date().getFullYear()} Arumuga Selvi S | All Rights Reserved

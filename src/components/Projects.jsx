@@ -1,40 +1,70 @@
 import React, { useState } from "react";
 import { ExternalLink, Github } from "lucide-react";
 
+import fitnessAI from "../assets/fitness_ai.png";
+import placementTracker from "../assets/placement_tracker.png";
+import caralyze from "../assets/caralyze.png";
+import fileSearch from "../assets/file_search.png";
+import zaptaste from "../assets/zaptaste.png";
+
 export default function Projects() {
   const [selected, setSelected] = useState(null);
 
-  // 🧠 Your actual projects with GitHub & screenshots
   const projects = [
     {
-      title: "Caralyze App – Car Sales Analysis",
+      title: "Fitness AI Assistant",
       description:
-        "Developed data-driven analysis of car sales to uncover key factors impacting vehicle pricing, resale value, and performance across manufacturers and models.",
-      tech: "Python, Pandas, Matplotlib, Machine Learning",
-      image: "/src/assets/caralyze.png", // add PNG here
-      github: "https://github.com/ArumugaSelviS/ArumugaSelviS",
+        "Developed an AI-powered fitness recommendation system that generates personalized workout plans based on user goals, fitness levels, and available equipment. Built during Infosys Springboard Virtual Internship 6.0 and deployed on Render.",
+      tech: "React.js, Flask, Python, MySQL, Groq API",
+      image: fitnessAI,
+      github: "https://github.com/ArumugaSelviS/FitPlan-AI-Personalized-Fitness-Plan-Generator",
     },
+
     {
-      title: "Personal File Storage System",
+      title: "Placement Preparation & Internship Tracker",
       description:
-        "A secure file storage manager built using C and Python. Supports file creation, reading, appending, and deletion with user authentication.",
-      tech: "C, Python, File Handling, Authentication",
-      image: "/src/assets/file_storage.png", // add PNG here
-      github: "https://github.com/ArumugaSelviS/Miniproj-OS",
+        "Designed a web-based platform to track placement preparation activities, internships, programming progress, and certifications. Implemented CRUD operations, user authentication, and MySQL database integration.",
+      tech: "Python, Flask, MySQL, HTML, CSS, JavaScript",
+      image: placementTracker,
+      github: "https://github.com/ArumugaSelviS/placementTracker-DBMS",
     },
+
     {
-      title: "Memozy – Notes & Reminder App",
+      title: "Caralyze – Car Sales Analysis",
       description:
-        "A productivity web app for creating, editing, and organizing notes with smart reminders and cloud-based synchronization.",
+        "Developed an interactive dashboard for analyzing car sales data. Performed data cleaning, visualization, and trend analysis to generate actionable business insights and support data-driven decision making.",
+      tech: "Python, Pandas, Streamlit, Matplotlib",
+      image: caralyze,
+      github: "https://github.com/ArumugaSelviS/carsales",
+    },
+
+    {
+      title: "File Search and Upload System",
+      description:
+        "Built a file management platform that organizes uploaded file metadata using a Binary Search Tree to achieve efficient search and retrieval performance.",
+      tech: "Node.js, Express.js, JavaScript, Binary Search Tree",
+      image: fileSearch,
+      github: "https://github.com/ArumugaSelviS/File-Search-Upload-System",
+    },
+
+    {
+      title: "ZapTaste – AI Powered Food Delivery App",
+      description:
+        "Developed a food delivery application featuring restaurant browsing, menu management, secure authentication, AI-powered food suggestions, location-based services, and real-time order tracking.",
       tech: "React.js, Node.js, MongoDB, Express.js",
-      image: "/src/assets/memozy.png", // add PNG here
-      github: "https://github.com/ArumugaSelviS/memozy",
+      image: zaptaste,
+      github: "https://github.com/ArumugaSelviS/Food_delivery_app",
     },
   ];
 
   return (
-    <section id="projects" className="py-20 bg-gray-950 text-center text-white">
-      <h2 className="text-4xl font-bold text-purple-400 mb-12">My Projects</h2>
+    <section
+      id="projects"
+      className="py-20 bg-gray-950 text-center text-white"
+    >
+      <h2 className="text-4xl font-bold text-purple-400 mb-12">
+        My Projects
+      </h2>
 
       <div className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto px-4">
         {projects.map((proj, index) => (
@@ -42,12 +72,19 @@ export default function Projects() {
             key={index}
             className="bg-gray-800/70 p-6 rounded-2xl shadow-lg hover:shadow-purple-400/20 hover:scale-105 transform transition duration-300"
           >
-            <h3 className="text-2xl font-semibold mb-3">{proj.title}</h3>
-            <p className="text-gray-300 mb-2">{proj.description}</p>
-            <p className="text-sm text-gray-500 mb-5">Tech: {proj.tech}</p>
+            <h3 className="text-2xl font-semibold mb-3">
+              {proj.title}
+            </h3>
+
+            <p className="text-gray-300 mb-2">
+              {proj.description}
+            </p>
+
+            <p className="text-sm text-gray-500 mb-5">
+              Tech: {proj.tech}
+            </p>
 
             <div className="flex justify-center gap-3">
-              {/* View Project Button */}
               <button
                 onClick={() => setSelected(proj.image)}
                 className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-full transition"
@@ -56,7 +93,6 @@ export default function Projects() {
                 View Project
               </button>
 
-              {/* GitHub Button */}
               <a
                 href={proj.github}
                 target="_blank"
@@ -71,21 +107,24 @@ export default function Projects() {
         ))}
       </div>
 
-      {/* Modal for Project Screenshot */}
       {selected && (
         <div
-          className="fixed inset-0 bg-black/80 flex justify-center items-center z-50"
+          className="fixed inset-0 bg-black/80 flex justify-center items-center z-50 p-4"
           onClick={() => setSelected(null)}
         >
-          <div className="relative">
+          <div
+            className="relative"
+            onClick={(e) => e.stopPropagation()}
+          >
             <img
               src={selected}
               alt="Project Screenshot"
-              className="max-h-[80vh] max-w-[90vw] rounded-lg border border-purple-400 shadow-lg"
+              className="max-h-[85vh] max-w-[95vw] object-contain rounded-lg border border-purple-400 shadow-lg"
             />
+
             <button
               onClick={() => setSelected(null)}
-              className="absolute top-2 right-2 bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-sm"
+              className="absolute top-2 right-2 bg-purple-600 hover:bg-purple-700 px-3 py-1 rounded text-sm text-white"
             >
               ✕ Close
             </button>
